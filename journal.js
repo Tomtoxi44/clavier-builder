@@ -9,6 +9,7 @@ const JOURNAL = [
       "Le format 75 % est présélectionné à l'ouverture (modifiable dans les filtres).",
       "Onglet « Tout faits » : ajout du Wobkey Rainy75 Pro en vrai AZERTY.",
       "Les prix Amazon viennent de la liste de résultats : stock et vendeur non vérifiés.",
+      "Ajout des switches HMX Blush Charm, ceux du Bread80 de la vidéo de référence (le Bread80 lui-même est épuisé et sans version ISO annoncée).",
     ],
   },
   {

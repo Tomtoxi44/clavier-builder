@@ -127,3 +127,13 @@ KEYCAPS.push(
   kc({ id: "amz-glorious-gpbt-fr", nom: "Glorious GPBT — FR AZERTY (noir)", profil: "Cherry", matiere: "PBT", prix: null, region: "FR", boutique: "Amazon.fr",
     url: amzUrl("B0F151NB97"), img: AMZ("61KB3KPPI8L"), specs: ["AZERTY"], note: "Pas de prix affiché au relevé (probablement indisponible)." }),
 );
+
+// ---------- Switches du Bread80 de la vidéo de référence (reel « october favorites » d'anhecdotes) ----------
+SWITCHES.push({
+  id: "hmx-blush-charm", nom: "HMX x 80Retros Blush Charm", type: "Linéaire", son: "Doux et grave (ceux du Bread80 de la vidéo)",
+  lot: 35, prix: 15.18, stock: null, region: "AUTRE", boutique: "UniKeys (hors UE)",
+  url: "https://unikeyboards.com/products/hmx-blush-charm-linear-switch-factory-lubed-10pcs",
+  img: "https://unikeyboards.com/cdn/shop/files/Weixin_Image_20260817122838.png",
+  specs: ["Pré-lubrifié", "Très léger (≈ 42 g)"], src: "fiche",
+  note: "Les switches montés sur le Bread80 dont tu aimes le son. Boîte de 35, prix affiché en euros par la boutique. Pas trouvés en Europe au relevé ; MonacoKeys vend d'autres HMX.",
+});
