@@ -21,15 +21,14 @@
   </div>
   <nav class="tabs" role="tablist">
     <button class="tab on" data-tab="builder">Builder</button>
+    <button class="tab" data-tab="prets">Tout faits</button>
     <button class="tab" data-tab="guide">Guide AZERTY</button>
     <button class="tab" data-tab="journal">Journal</button>
   </nav>
 </header>
 
 <main>
-  <!-- BUILDER -->
-  <section id="builder" class="page on">
-    <div class="filters">
+  <div class="filters" id="filtres">
       <div class="fgroup">
         <span class="flabel">Format</span>
         <div class="chips" id="f-tailles"></div>
@@ -48,11 +47,13 @@
           </select>
         </label>
       </div>
-    </div>
+  </div>
 
+  <!-- BUILDER -->
+  <section id="builder" class="page on">
     <div class="step" id="step-base">
-      <h2><span class="num">1</span> La base <small>boîtier + circuit, nu ou déjà monté</small></h2>
-      <p class="hint">Un <b>barebone</b> est vendu sans switches ni touches : tu choisis tout. Un clavier <b>monté</b> est prêt à l'emploi, et tu peux quand même changer les pièces plus tard s'il est hot-swap.</p>
+      <h2><span class="num">1</span> Le kit <small>boîtier + circuit + plaque, sans switches ni touches</small></h2>
+      <p class="hint">Uniquement des <b>barebones au format ISO</b> : tu montes tout toi-même. Les switches se clipsent à la main (hot-swap), sans soudure.</p>
       <div class="grid" id="list-base"></div>
       <div class="more" id="more-base"></div>
     </div>
@@ -73,8 +74,19 @@
     </div>
 
     <div class="step" id="step-acc">
-      <h2><span class="num">+</span> Accessoires <small>facultatif</small></h2>
+      <h2><span class="num">4</span> Montage et finitions <small>stabilisateurs, outils, câble</small></h2>
+      <div class="chips sub" id="f-cats"></div>
+      <p class="hint">Les <b>stabilisateurs</b> tiennent les grandes touches (Espace, Entrée, Shift). Beaucoup de kits les incluent déjà : regarde la fiche avant d'en racheter.</p>
       <div class="grid" id="list-acc"></div>
+    </div>
+  </section>
+
+  <!-- TOUT FAITS -->
+  <section id="prets" class="page">
+    <div class="step">
+      <h2>Claviers déjà montés <small>hors builder, pour comparer</small></h2>
+      <p class="hint">Des claviers ISO vendus complets, à garder comme point de repère ou plan B. Ils sont hot-swap : tu pourrais en changer les switches et les touches plus tard.</p>
+      <div class="grid" id="list-prets"></div>
     </div>
   </section>
 
@@ -107,6 +119,9 @@
         <li><b>Hors Union européenne</b> : compte la TVA à l'import et des délais plus longs.</li>
       </ul>
 
+      <h2>Le bon plan : les « kits internationaux »</h2>
+      <p>Les jolis sets de keycaps (GMK, ePBT, PBTfans…) sont vendus en QWERTY, mais beaucoup proposent à côté un petit <b>kit d'extension</b> nommé « French », « ISO-FR », « International » ou « NorDe ». Il contient juste les touches qui changent en français. On achète alors le <b>set de base + le kit français</b> : c'est ce qui ouvre vraiment le choix. Vérifie toujours que le kit dit bien « French » ou « AZERTY » : « NorDe » ou « UK » ne suffisent pas.</p>
+
       <h2>Et si aucun set AZERTY ne me plaît ?</h2>
       <p>Deux solutions courantes : prendre un set <b>ISO sans légendes</b> ou gravé dans une autre langue ISO (si tu tapes sans regarder), ou garder un set AZERTY simple pour les lettres et jouer sur les couleurs du boîtier et des touches de fonction.</p>
     </article>
@@ -129,6 +144,7 @@
 </aside>
 
 <script src="data.js"></script>
+<script src="data2.js"></script>
 <script src="journal.js"></script>
 <script src="app.js"></script>
 </body>

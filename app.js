@@ -5,10 +5,14 @@ const REGIONS = { FR: "France", EU: "Europe", AUTRE: "Hors UE" };
 const ORDRE_REGION = { FR: 0, EU: 1, AUTRE: 2 };
 const TYPES = ["Linéaire", "Tactile", "Silencieux", "Clicky"];
 const CLE = "clavier-builder-v1";
+// Le builder ne propose que des barebones ; les claviers déjà montés vont dans leur propre onglet.
+const KITS = BASES.filter((b) => !b.inclus.switches);
+const PRETS = BASES.filter((b) => b.inclus.switches);
+const CATS = [...new Set(ACCESSOIRES.map((a) => a.cat))];
 
 const etat = {
   base: null, sw: null, kc: null, acc: [],
-  tailles: [], regions: ["FR", "EU", "AUTRE"], stock: false, tri: "region", type: "",
+  tailles: [], regions: ["FR", "EU", "AUTRE"], stock: false, tri: "region", type: "", cat: "",
 };
 
 const $ = (s) => document.querySelector(s);
@@ -27,11 +31,11 @@ function charger() {
     try { src = JSON.parse(localStorage.getItem(CLE)); } catch (e) { src = null; }
   }
   if (!src) return;
-  etat.base = parId(BASES, src.base) ? src.base : null;
+  etat.base = parId(KITS, src.base) ? src.base : null;
   etat.sw = parId(SWITCHES, src.sw) ? src.sw : null;
   etat.kc = parId(KEYCAPS, src.kc) ? src.kc : null;
   etat.acc = (src.acc || []).filter((id) => parId(ACCESSOIRES, id));
-  for (const k of ["tailles", "regions", "stock", "tri", "type"]) if (src[k] !== undefined) etat[k] = src[k];
+  for (const k of ["tailles", "regions", "stock", "tri", "type", "cat"]) if (src[k] !== undefined) etat[k] = src[k];
 }
 function sauver() {
   try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage indisponible */ }
@@ -46,7 +50,7 @@ function lienPartage() {
 }
 
 // ---------- calculs ----------
-const baseChoisie = () => parId(BASES, etat.base);
+const baseChoisie = () => parId(KITS, etat.base);
 function besoinSwitches() {
   const b = baseChoisie();
   return TAILLES[b ? b.taille : "75"].switches;
@@ -54,7 +58,10 @@ function besoinSwitches() {
 function coutSwitches(sw) {
   const n = besoinSwitches();
   const lots = Math.ceil(n / sw.lot);
-  return { n, lots, total: lots * sw.prix, recus: lots * sw.lot };
+  let total = lots * sw.prix, plafonne = false;
+  // Vendu à la pièce avec lots dégressifs : le plus gros lot plafonne la dépense.
+  if (sw.plafond && total > sw.plafond) { total = sw.plafond; plafonne = true; }
+  return { n, lots, total, recus: lots * sw.lot, plafonne };
 }
 function lignes() {
   const out = [];
@@ -62,7 +69,7 @@ function lignes() {
   if (b) out.push({ titre: b.nom, detail: b.boutique, montant: enEuros(b), url: b.url, approx: b.devise === "USD" });
   if (sw) {
     const c = coutSwitches(sw);
-    const d = sw.lot === 1 ? `${c.n} switches à l'unité` : `${c.lots} lot${c.lots > 1 ? "s" : ""} de ${sw.lot} (${c.recus} pour ${c.n} nécessaires)`;
+    const d = c.plafonne ? `plus gros lot affiché (vérifie qu'il couvre ${c.n} switches)` : sw.lot === 1 ? `${c.n} switches à l'unité` : `${c.lots} lot${c.lots > 1 ? "s" : ""} de ${sw.lot} (${c.recus} pour ${c.n} nécessaires)`;
     out.push({ titre: sw.nom, detail: `${sw.boutique} · ${d}`, montant: c.total, url: sw.url });
   }
   if (kc) out.push({ titre: kc.nom, detail: kc.boutique, montant: enEuros(kc), url: kc.url });
@@ -86,12 +93,14 @@ function verifications() {
 
   if (kc) {
     v.push(["ok", "Keycaps gravées en AZERTY."]);
+    if (kc.extension) v.push(["warn", "Ce kit ne contient que les touches françaises : il faut aussi le set de base de la même série."]);
     if (b && (b.taille === "65" || b.taille === "75")) v.push(["warn", "Format compact : vérifie que le set contient le Shift droit court (1,75u) et les touches de la colonne de droite."]);
     if (b && b.taille === "full" && /75 %|Q1 \/ K2/.test(kc.specs.join(" ") + kc.note)) v.push(["warn", "Ce set est prévu pour un format compact : il manquera le pavé numérique."]);
   } else if (b && b.legendes === "FR") v.push(["ok", "Keycaps AZERTY fournies avec la base."]);
   else if (b && b.inclus.keycaps) v.push(["warn", `Les touches fournies ne sont pas (ou pas forcément) en AZERTY${b.legendes && b.legendes !== "?" ? " (" + b.legendes + ")" : ""} : ajoute un set à l'étape 3.`]);
   else v.push(["todo", "Choisis des keycaps AZERTY (étape 3)."]);
 
+  if (b && !etat.acc.some((id) => parId(ACCESSOIRES, id).cat === "Stabilisateurs")) v.push(["todo", "Stabilisateurs : la plupart des kits les fournissent. Vérifie sur la fiche, sinon ajoute-en à l'étape 4 (à clipser ou à visser selon le kit)."]);
   const choisis = [b, sw, kc, ...etat.acc.map((id) => parId(ACCESSOIRES, id))].filter(Boolean);
   const rupt = choisis.filter((x) => x.stock === false).map((x) => x.nom);
   if (rupt.length) v.push(["warn", `En rupture au relevé du ${RELEVE} : ${rupt.join(", ")}.`]);
@@ -107,8 +116,9 @@ function verifications() {
 function filtrer(liste, genre) {
   let l = liste.filter((x) => etat.regions.includes(x.region));
   if (etat.stock) l = l.filter((x) => x.stock !== false);
-  if (genre === "base" && etat.tailles.length) l = l.filter((x) => etat.tailles.includes(x.taille));
+  if ((genre === "base" || genre === "pret") && etat.tailles.length) l = l.filter((x) => etat.tailles.includes(x.taille));
   if (genre === "sw" && etat.type) l = l.filter((x) => x.type === etat.type);
+  if (genre === "acc" && etat.cat) l = l.filter((x) => x.cat === etat.cat);
   const prix = (x) => {
     if (genre === "sw") return coutSwitches(x).total;
     const p = enEuros(x);
@@ -122,7 +132,7 @@ function filtrer(liste, genre) {
 }
 
 function carte(it, genre) {
-  const choisi = genre === "acc" ? etat.acc.includes(it.id) : etat[genre] === it.id;
+  const choisi = genre === "pret" ? false : genre === "acc" ? etat.acc.includes(it.id) : etat[genre] === it.id;
   const stock = it.stock === true ? '<span class="badge in">En stock</span>' : it.stock === false ? '<span class="badge out">Rupture</span>' : "";
   const img = it.img
     ? `<img loading="lazy" src="${esc(it.img)}" alt="${esc(it.nom)}" onerror="this.parentNode.classList.add('none');this.replaceWith(document.createTextNode('Visuel indisponible, voir la fiche'))">`
@@ -130,14 +140,15 @@ function carte(it, genre) {
   let prix, tags = [];
   if (genre === "sw") {
     const c = coutSwitches(it);
-    prix = `${eur(c.total)} <small>pour ${c.n} switches</small>`;
+    prix = `${c.plafonne ? "≤ " : ""}${eur(c.total)} <small>pour ${c.n} switches</small>`;
     tags.push(`<span class="tag key">${esc(it.type)}</span>`, `<span class="tag key">Son : ${esc(it.son)}</span>`);
     tags.push(`<span class="tag">${it.lot === 1 ? eur(it.prix) + " pièce" : eur(it.prix) + " les " + it.lot}</span>`);
   } else {
     const p = enEuros(it);
     prix = p == null ? "<small>Prix non affiché</small>" : (it.devise === "USD" ? "≈ " : "") + eur(p) + (it.devise === "USD" ? ` <small>(${it.prix} $)</small>` : "");
   }
-  if (genre === "base") {
+  if (genre === "acc") tags.push(`<span class="tag key">${esc(it.cat)}</span>`);
+  if (genre === "base" || genre === "pret") {
     tags.push(`<span class="tag key">${TAILLES[it.taille].nom}</span>`, `<span class="tag key">${esc(it.matiere)}</span>`);
     tags.push(it.inclus.switches ? '<span class="tag ok">Monté</span>' : '<span class="tag">Barebone</span>');
     if (it.legendes === "FR") tags.push('<span class="tag ok">Touches AZERTY</span>');
@@ -156,7 +167,7 @@ function carte(it, genre) {
       <div class="tags">${tags.join("")}</div>
       ${it.note ? `<div class="cnote">${esc(it.note)}</div>` : ""}
       <div class="cact">
-        <button class="btn main" data-genre="${genre}" data-id="${it.id}">${choisi ? "✓ Choisi (retirer)" : "Choisir"}</button>
+        ${genre === "pret" ? "" : `<button class="btn main" data-genre="${genre}" data-id="${it.id}">${choisi ? "✓ Choisi (retirer)" : "Choisir"}</button>`}
         <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">Voir la fiche ↗</a>
       </div>
     </div></div>`;
@@ -203,6 +214,7 @@ function maj() {
   puces("#f-tailles", Object.entries(TAILLES).map(([k, t]) => [k, t.nom]), (v) => etat.tailles.includes(v), (v) => bascule(etat.tailles, v));
   puces("#f-regions", Object.entries(REGIONS), (v) => etat.regions.includes(v), (v) => bascule(etat.regions, v));
   puces("#f-types", [["", "Tous"]].concat(TYPES.map((t) => [t, t])), (v) => etat.type === v, (v) => { etat.type = v; });
+  puces("#f-cats", [["", "Tout"]].concat(CATS.map((c) => [c, c])), (v) => etat.cat === v, (v) => { etat.cat = v; });
   $("#f-stock").checked = etat.stock;
   $("#f-tri").value = etat.tri;
 
@@ -216,7 +228,8 @@ function maj() {
   else if (b && b.inclus.keycaps) { hk.className = "hint warn"; hk.innerHTML = "Ta base est livrée avec des touches qui ne sont pas en AZERTY : prends un set ici pour avoir les bonnes gravures."; }
   else { hk.className = "hint"; hk.innerHTML = "Seulement des sets <b>ISO-FR</b> : toutes les touches françaises (é, è, ç, à, ù, &lt; &gt;) et l'Entrée haute sont dans la boîte."; }
 
-  grille("#list-base", BASES, "base");
+  grille("#list-base", KITS, "base");
+  grille("#list-prets", PRETS, "pret");
   grille("#list-switches", SWITCHES, "sw");
   grille("#list-keycaps", KEYCAPS, "kc");
   grille("#list-acc", ACCESSOIRES, "acc");
@@ -237,6 +250,7 @@ document.addEventListener("click", (e) => {
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t === tab));
     document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === tab.dataset.tab));
     $("#recap").style.display = tab.dataset.tab === "builder" ? "" : "none";
+    $("#filtres").style.display = tab.dataset.tab === "builder" || tab.dataset.tab === "prets" ? "" : "none";
     window.scrollTo(0, 0);
     return;
   }

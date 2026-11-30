@@ -1,6 +1,17 @@
 // Journal de développement affiché dans l'onglet « Journal ». Entrée la plus récente en premier.
 const JOURNAL = [
   {
+    date: "30/11/2026", titre: "Deuxième passe : 100 % à monter soi-même",
+    points: [
+      "Les claviers déjà montés sont sortis du builder : ils ont leur onglet « Tout faits », pour comparer seulement.",
+      "Barebones ISO : 8 kits de plus (20 au total). Vérification variante par variante chez Akko : seuls le 5075 et le MonsGeek M1 V5 existent en ISO, les autres kits Akko/MonsGeek sont ANSI et n'ont pas été ajoutés.",
+      "Switches : 29 références de plus (48 au total), avec davantage de tactiles, de silencieux et de clicky.",
+      "Nouvelle étape 4 « Montage et finitions » : stabilisateurs, outils, câbles.",
+      "Keycaps : ajout d'un kit d'extension français ePBT (KBDfans) et d'une explication des « kits internationaux » dans le guide.",
+      "Switches vendus à la pièce : le prix est plafonné au plus gros lot affiché par la boutique.",
+    ],
+  },
+  {
     date: "30/11/2026", titre: "Première version",
     points: [
       "Cadrage : site web utilisable sur téléphone, tous formats (65 % à complet), aucun plafond de budget, boutiques filtrables France / Europe / hors UE.",
@@ -19,7 +30,8 @@ const JOURNAL = [
       "La colonne « son » des switches reprend leur réputation générale, pas des mesures. Pas encore de liens vers des tests sonores.",
       "Peu de références hors UE pour l'instant (AliExpress et Amazon ne sont proposés qu'en liens de recherche).",
       "Les formats ne sont pas tous vérifiés set par set pour les keycaps : le builder affiche un rappel au lieu de trancher.",
-      "Pistes : plus de boutiques (CandyKeys, KeyGem, KBDfans), stabilisateurs et lubrifiant, vidéos de son par combinaison, mise à jour automatique des prix.",
+      "Lubrifiant et mousses pas encore référencés. CandyKeys redirige désormais vers InputGear, mykeyboard.eu était injoignable.",
+      "Pistes : plus de boutiques (InputGear, KeyGem, Qwertykeys), plus de kits français de keycaps, vidéos de son par combinaison, mise à jour automatique des prix.",
     ],
   },
 ];
