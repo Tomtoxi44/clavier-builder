@@ -4,7 +4,7 @@ const USD_EUR = 0.92;
 const REGIONS = { FR: "France", EU: "Europe", AUTRE: "Hors UE" };
 const ORDRE_REGION = { FR: 0, EU: 1, AUTRE: 2 };
 const TYPES = ["Linéaire", "Tactile", "Silencieux", "Clicky"];
-const CLE = "clavier-builder-v1";
+const CLE = "clavier-builder-v2";
 // Le builder ne propose que des barebones ; les claviers déjà montés vont dans leur propre onglet.
 const KITS = BASES.filter((b) => !b.inclus.switches);
 const PRETS = BASES.filter((b) => b.inclus.switches);
@@ -12,7 +12,7 @@ const CATS = [...new Set(ACCESSOIRES.map((a) => a.cat))];
 
 const etat = {
   base: null, sw: null, kc: null, acc: [],
-  tailles: [], regions: ["FR", "EU", "AUTRE"], stock: false, tri: "region", type: "", cat: "",
+  tailles: ["75"], regions: ["FR", "EU", "AUTRE"], stock: false, tri: "region", type: "", cat: "",
 };
 
 const $ = (s) => document.querySelector(s);

@@ -1,6 +1,17 @@
 // Journal de développement affiché dans l'onglet « Journal ». Entrée la plus récente en premier.
 const JOURNAL = [
   {
+    date: "30/11/2026", titre: "Troisième passe : d'autres boutiques, plus de 75 % et de keycaps",
+    points: [
+      "Nouvelles sources : Amazon.fr, MonacoKeys (Allemagne) et le site officiel Wobkey, pour ne plus dépendre de Keychron France.",
+      "Barebones ISO : 15 de plus (35 au total, dont 18 en 75 %) — Glorious GMMK Pro / GMMK 3 sur Amazon.fr, Qwertykeys Neo75 Cu, Neo65, Neo80, Zoom TKL Dyna, Athena 1800 chez MonacoKeys, Keychron Q1 et Q1 Pro.",
+      "Keycaps AZERTY : 17 sets de plus (27 au total), surtout des sets PBT à petit prix sur Amazon.fr.",
+      "Le format 75 % est présélectionné à l'ouverture (modifiable dans les filtres).",
+      "Onglet « Tout faits » : ajout du Wobkey Rainy75 Pro en vrai AZERTY.",
+      "Les prix Amazon viennent de la liste de résultats : stock et vendeur non vérifiés.",
+    ],
+  },
+  {
     date: "30/11/2026", titre: "Deuxième passe : 100 % à monter soi-même",
     points: [
       "Les claviers déjà montés sont sortis du builder : ils ont leur onglet « Tout faits », pour comparer seulement.",
