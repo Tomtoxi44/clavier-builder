@@ -1,0 +1,11 @@
+{
+  "name": "Clavier Builder",
+  "short_name": "Clavier",
+  "description": "Compose ton clavier mécanique custom en AZERTY.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#16181d",
+  "theme_color": "#16181d",
+  "lang": "fr",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

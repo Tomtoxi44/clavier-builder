@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavier Builder — AZERTY</title>
+<meta name="description" content="Compose ton clavier mécanique custom en AZERTY : boîtier, switches, keycaps, prix et compatibilité.">
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⌨</span>
+    <div>
+      <h1>Clavier Builder</h1>
+      <p>Ton clavier custom, en AZERTY</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="builder">Builder</button>
+    <button class="tab" data-tab="guide">Guide AZERTY</button>
+    <button class="tab" data-tab="journal">Journal</button>
+  </nav>
+</header>
+
+<main>
+  <!-- BUILDER -->
+  <section id="builder" class="page on">
+    <div class="filters">
+      <div class="fgroup">
+        <span class="flabel">Format</span>
+        <div class="chips" id="f-tailles"></div>
+      </div>
+      <div class="fgroup">
+        <span class="flabel">Boutiques</span>
+        <div class="chips" id="f-regions"></div>
+      </div>
+      <div class="fgroup row">
+        <label class="check"><input type="checkbox" id="f-stock"> En stock seulement</label>
+        <label class="sel">Tri
+          <select id="f-tri">
+            <option value="region">France d'abord</option>
+            <option value="prix">Prix croissant</option>
+            <option value="prixd">Prix décroissant</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="step" id="step-base">
+      <h2><span class="num">1</span> La base <small>boîtier + circuit, nu ou déjà monté</small></h2>
+      <p class="hint">Un <b>barebone</b> est vendu sans switches ni touches : tu choisis tout. Un clavier <b>monté</b> est prêt à l'emploi, et tu peux quand même changer les pièces plus tard s'il est hot-swap.</p>
+      <div class="grid" id="list-base"></div>
+      <div class="more" id="more-base"></div>
+    </div>
+
+    <div class="step" id="step-switches">
+      <h2><span class="num">2</span> Les switches <small>le toucher et une bonne part du son</small></h2>
+      <div class="chips sub" id="f-types"></div>
+      <p class="hint" id="hint-switches"></p>
+      <div class="grid" id="list-switches"></div>
+      <div class="more" id="more-switches"></div>
+    </div>
+
+    <div class="step" id="step-keycaps">
+      <h2><span class="num">3</span> Les keycaps <small>les touches, gravées en AZERTY</small></h2>
+      <p class="hint" id="hint-keycaps"></p>
+      <div class="grid" id="list-keycaps"></div>
+      <div class="more" id="more-keycaps"></div>
+    </div>
+
+    <div class="step" id="step-acc">
+      <h2><span class="num">+</span> Accessoires <small>facultatif</small></h2>
+      <div class="grid" id="list-acc"></div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide" class="page">
+    <article class="doc">
+      <h2>Pourquoi les beaux claviers sont « en QWERTY »</h2>
+      <p>La plupart des vidéos et des boutiques montrent des claviers au format <b>ANSI</b> (américain). Le AZERTY français utilise le format <b>ISO</b>. La différence n'est pas dans l'électronique mais dans la <b>forme de quelques touches</b> :</p>
+      <ul>
+        <li>la touche <b>Entrée</b> est haute, en forme de L inversé (en ANSI elle est large et plate) ;</li>
+        <li>le <b>Shift gauche</b> est court, avec une touche <b>&lt; &gt;</b> en plus à côté ;</li>
+        <li>il y a donc <b>une touche de plus</b> qu'en ANSI.</li>
+      </ul>
+      <p>Tout le reste (boîtier, mousse, switches, son) est identique. Un clavier que tu trouves beau en QWERTY existe très souvent avec une plaque et un circuit <b>ISO</b> : c'est ce mot qu'il faut chercher sur la fiche, pas « AZERTY ».</p>
+
+      <h2>Ce qu'il faut pour taper « ç », « é », « ù » normalement</h2>
+      <ol>
+        <li><b>Une base ISO.</b> N'importe quelle langue ISO convient (FR, UK, DE…) : la forme est la même. Tout ce qui est dans l'onglet Builder l'est.</li>
+        <li><b>Windows réglé sur « Français (AZERTY) ».</b> C'est l'ordinateur qui décide quelle lettre sort, pas le clavier. Un clavier ISO vendu « UK » ou « DE » tape en AZERTY dès qu'il est branché sur ton PC français.</li>
+        <li><b>Des keycaps gravées en AZERTY</b> (souvent notées <b>ISO-FR</b>), pour que ce qui est écrit sur les touches corresponde. C'est la pièce la plus rare : le choix est bien plus petit qu'en QWERTY, d'où l'étape 3 du builder.</li>
+      </ol>
+
+      <h2>Les pièges du débutant</h2>
+      <ul>
+        <li><b>Hot-swap</b> : les switches se clipsent à la main, sans soudure. Indispensable pour un premier clavier.</li>
+        <li><b>Hot-swap ANSI seulement</b> : certains kits acceptent l'ISO uniquement avec un circuit à souder. Si la fiche dit « ANSI/ISO », vérifie que l'option ISO existe bien en hot-swap.</li>
+        <li><b>Formats 65 % et 75 %</b> : le Shift droit est plus court (1,75u) et quelques touches de droite ont des tailles inhabituelles. Vérifie que le set de keycaps les contient.</li>
+        <li><b>Claviers magnétiques (HE)</b> : ils n'acceptent que des switches magnétiques. Ils ne sont pas dans ce builder.</li>
+        <li><b>Le son</b> vient de tout l'ensemble : boîtier (l'aluminium avec mousse sonne plus grave et plein), switches, keycaps (le PBT épais sonne plus sourd). La colonne « son » des switches est une tendance, pas une promesse.</li>
+        <li><b>Hors Union européenne</b> : compte la TVA à l'import et des délais plus longs.</li>
+      </ul>
+
+      <h2>Et si aucun set AZERTY ne me plaît ?</h2>
+      <p>Deux solutions courantes : prendre un set <b>ISO sans légendes</b> ou gravé dans une autre langue ISO (si tu tapes sans regarder), ou garder un set AZERTY simple pour les lettres et jouer sur les couleurs du boîtier et des touches de fonction.</p>
+    </article>
+  </section>
+
+  <!-- JOURNAL -->
+  <section id="journal" class="page">
+    <article class="doc" id="journal-body"></article>
+  </section>
+</main>
+
+<!-- RÉCAP -->
+<aside class="recap" id="recap">
+  <button class="recap-bar" id="recap-toggle" aria-expanded="false">
+    <span class="slots" id="recap-slots"></span>
+    <span class="total"><small>Total estimé</small><b id="recap-total">0 €</b></span>
+    <span class="chev" aria-hidden="true">▴</span>
+  </button>
+  <div class="recap-body" id="recap-body"></div>
+</aside>
+
+<script src="data.js"></script>
+<script src="journal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
