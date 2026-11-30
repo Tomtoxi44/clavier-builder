@@ -137,3 +137,12 @@ SWITCHES.push({
   specs: ["Pré-lubrifié", "Très léger (≈ 42 g)"], src: "fiche",
   note: "Les switches montés sur le Bread80 dont tu aimes le son. Boîte de 35, prix affiché en euros par la boutique. Pas trouvés en Europe au relevé ; MonacoKeys vend d'autres HMX.",
 });
+
+// Clavier monté le plus proche de la référence Bread80 (aluminium, mousses, hot-swap), à passer en AZERTY par les keycaps.
+BASES.push({
+  id: "monaco-neo75-prebuilt-de", nom: "Qwertykeys Neo75 Prebuilt — monté ISO DE", marque: "Qwertykeys", taille: "75", matiere: "Aluminium",
+  prix: 199, stock: true, region: "EU", boutique: "MonacoKeys (Allemagne)", url: monacoUrl("neo75-prebuilt-75-mechanical-aluminium-keyboard-kit"),
+  img: MONACO + "files/neo75-iso-de-anodized-slate-blue-top.jpg", specs: ["Hot-swap", "Sans fil + USB", "Gasket", "Mousses"],
+  inclus: MONTE, legendes: "DE", src: "fiche",
+  note: "Tout aluminium, switches linéaires London Fog V2 déjà montés. Noir, gris taupe, bleu ardoise ou blanc. Touches allemandes : ajoute un set AZERTY.",
+});
