@@ -74,7 +74,7 @@ BASES.push(
   { id: "wobkey-rainy75-pro-fr", nom: "Wobkey Rainy75 Pro Black — AZERTY", marque: "Wobkey", taille: "75", matiere: "Aluminium",
     prix: 169.99, devise: "USD", stock: true, region: "AUTRE", boutique: "Wobkey (officiel)",
     url: "https://www.wobkey.com/products/wobkey-rainy75-pro-black-french-azerty-iso",
-    img: "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/20251024005847_1217_18.png",
+    img: "https://www.wobkey.com/cdn/shop/files/12_fb0977a3-6178-4cc1-93d2-1228072c28db.png",
     specs: ["Hot-swap", "Sans fil + USB"], inclus: MONTE, legendes: "FR", src: "fiche",
     note: "Le Rainy75, très réputé pour sa sonorité, existe en vrai AZERTY sur le site officiel. Prix en dollars, expédition hors UE." },
   { id: "amz-aula-f75-fr", nom: "Epomaker Aula F75 — AZERTY", marque: "Epomaker", taille: "75", matiere: "Plastique",
