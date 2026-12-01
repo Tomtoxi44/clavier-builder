@@ -146,3 +146,13 @@ BASES.push({
   inclus: MONTE, legendes: "DE", src: "fiche",
   note: "Tout aluminium, switches linéaires London Fog V2 déjà montés. Noir, gris taupe, bleu ardoise ou blanc. Touches allemandes : ajoute un set AZERTY.",
 });
+
+// Le plus proche du Bread80 trouvé en vrai AZERTY (relevé du 01/12/2026).
+BASES.push({
+  id: "ozo-evo80-fr", nom: "Evoworks Evo80 — AZERTY (précommande)", marque: "Evoworks", taille: "tkl", matiere: "Aluminium",
+  prix: 201.95, stock: null, region: "AUTRE", boutique: "OZO Keyboards (Royaume-Uni)",
+  url: "https://www.ozokeyboards.com/products/evoworks-evo80-80-tkl-mechanical-keyboard-uk-de-iso",
+  img: "https://www.ozokeyboards.com/cdn/shop/files/evo80-iso-uk-sandgold-1.webp",
+  specs: ["Hot-swap", "Sans fil + USB", "Plaque PP", "Batterie 8000 mAh"], inclus: MONTE, legendes: "FR", src: "fiche",
+  note: "TKL tout aluminium au look beige et marron très proche du Bread80, switches linéaires Oat lubrifiés annoncés « thocky ». Cinq coloris (Sandgold, Cream, Nimbus, Tyrian, Ink). Précommande, expédition annoncée mi/fin février 2027. Livré avec les touches françaises à poser à la place des allemandes. Prix annoncé taxes et douane incluses. La photo montre la version UK.",
+});
